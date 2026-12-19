@@ -3,338 +3,63 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bizim Hikayemiz — VIP Anı Sayfası</title>
+  <title>Bizim Hikayemiz — VIP Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #110e0d;
-      --card: #1b1615;
-      --text: #f6efe9;
-      --muted: #b9aca2;
-      --gold: #d6b37c;
-      --accent: #8f4a43;
-      --border: rgba(214, 179, 124, 0.22);
+      --bg: #faf7f4;
+      --paper: #ffffff;
+      --ink: #1e1816;
+      --muted: #6c615b;
+      --rose: #b84a5a;
+      --rose-soft: #f7eaed;
+      --gold: #a97c3b;
+      --line: rgba(30, 24, 22, 0.1);
+      --shadow: 0 20px 50px rgba(30, 24, 22, 0.08);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #281d1a 0%, var(--bg) 60%);
-      color: var(--text);
-      min-height: 100vh;
-      line-height: 1.6;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(184, 74, 90, 0.09), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(169, 124, 59, 0.11), transparent 45%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
     }
+    h1, h2, h3, .serif { font-family: "Cormorant Garamond", serif; font-weight: 600; letter-spacing: -0.01em; }
 
-    /* Şifre / Özel Tarih Kilidi */
-    #lock-screen {
+    /* Kilit Ekranı */
+    #lock {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at top, #2b1f1c 0%, #0d0a09 75%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      z-index: 50;
-    }
-    .lock-box {
-      width: 100%;
-      max-width: 400px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 32px 24px;
-      text-align: center;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
-    }
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--gold);
-      border: 1px solid var(--border);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    .lock-box h1 { font-size: 26px; font-weight: 600; margin-bottom: 8px; }
-    .lock-box p { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
-    .lock-input {
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #120e0d;
-      color: var(--text);
-      font-size: 16px;
-      text-align: center;
-      letter-spacing: 2px;
-      margin-bottom: 12px;
-      outline: none;
-    }
-    .lock-input:focus { border-color: var(--gold); }
-    .btn {
-      width: 100%;
-      padding: 13px 18px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--gold), #b98f52);
-      color: #16100e;
-      font-weight: 700;
-      font-size: 15px;
-      cursor: pointer;
-    }
-    .error-msg {
-      color: #f08a82;
-      font-size: 13px;
-      margin-top: 10px;
-      min-height: 18px;
-    }
-    .hint { font-size: 12px; color: var(--muted); margin-top: 12px; }
-
-    /* Ana Sayfa */
-    #vault { display: none; max-width: 760px; margin: 0 auto; padding: 36px 20px 80px; }
-    .hero {
-      text-align: center;
-      padding: 28px 20px 34px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 32px;
-    }
-    .hero h2 { font-size: 34px; font-weight: 600; margin: 10px 0 8px; }
-    .hero p { color: var(--muted); font-size: 15px; }
-
-    /* Sayaç */
-    .counter {
+      z-index: 100;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin: 26px 0 34px;
+      place-items: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(184, 74, 90, 0.16), transparent 52%),
+        #f6f1ec;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
     }
-    .stat {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 10px;
-      text-align: center;
-    }
-    .stat strong { display: block; font-size: 24px; color: var(--gold); }
-    .stat span { font-size: 12px; color: var(--muted); }
-
-    /* Mektup */
-    .letter {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px 24px;
-      margin-bottom: 34px;
-    }
-    .letter h3 { color: var(--gold); font-size: 18px; margin-bottom: 12px; }
-    .letter p { color: var(--text); font-size: 15px; margin-bottom: 12px; }
-    .sign { color: var(--muted); font-style: italic; margin-top: 14px; }
-
-    /* VIP 5 Fotoğraf Galeri */
-    .section-title {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 16px;
-    }
-    .section-title h3 { font-size: 20px; }
-    .section-title span { font-size: 12px; color: var(--gold); }
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-bottom: 34px;
-    }
-    .photo-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-    }
-    .photo-card img {
+    #lock.hide { opacity: 0; visibility: hidden; pointer-events: none; }
+    .lock-card {
       width: 100%;
-      height: 220px;
-      object-fit: cover;
-      display: block;
-    }
-    .caption { padding: 12px 14px; font-size: 13px; color: var(--muted); }
-
-    /* Mini Müzik Barı (Opsiyonel) */
-    .music-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 18px;
-      margin-bottom: 24px;
-    }
-    .music-btn {
-      background: var(--accent);
-      color: var(--text);
-      border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 13px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    footer {
+      max-width: 430px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 36px 28px;
       text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
+      box-shadow: var(--shadow);
     }
-    @media (max-width: 520px) {
-      .counter { grid-template-columns: repeat(2, 1fr); }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- ŞİFRE EKRANI -->
-  <div id="lock-screen">
-    <div class="lock-box">
-      <div class="badge">VIP PAKET • ÖRNEK DEMO</div>
-      <h1>Defne &amp; Kerem</h1>
-      <p>Bu sayfa yalnızca ikinize özeldir. Hikâyeyi açmak için özel tarihi girin.</p>
-      <input id="pass-input" class="lock-input" type="text" placeholder="GG.AA.YYYY" maxlength="10" />
-      <button class="btn" onclick="unlock()">Hikâyeyi Aç</button>
-      <div id="error-msg" class="error-msg"></div>
-      <div class="hint">Demo şifresi: <strong>14.02.2024</strong></div>
-    </div>
-  </div>
-
-  <!-- DİJİTAL ANI KASASI -->
-  <main id="vault">
-    <section class="hero">
-      <div class="badge">Bizim Hikayemiz • VIP</div>
-      <h2>Defne &amp; Kerem</h2>
-      <p>14.02.2024’ten bu yana biriktirdiğimiz en özel 5 an</p>
-    </section>
-
-    <div class="music-bar">
-      <div>
-        <div style="font-size:14px;font-weight:600;">Bizim Şarkımız</div>
-        <div style="font-size:12px;color:var(--muted);">Örnek çalma alanı (isteğe bağlı MP3 bağlanabilir)</div>
-      </div>
-      <button class="music-btn" id="music-toggle" onclick="toggleMusic()">▶ Çal</button>
-      <audio id="bg-audio" loop></audio>
-    </div>
-
-    <section class="counter">
-      <div class="stat"><strong id="days">0</strong><span>Gün</span></div>
-      <div class="stat"><strong id="hours">0</strong><span>Saat</span></div>
-      <div class="stat"><strong id="minutes">0</strong><span>Dakika</span></div>
-      <div class="stat"><strong id="seconds">0</strong><span>Saniye</span></div>
-    </section>
-
-    <section class="letter">
-      <h3>Sana Küçük Bir Not</h3>
-      <p>
-        Plaketteki QR kodu okuttuğunda seni sadece bir fotoğraf değil, birlikte geçirdiğimiz
-        zamanın en sıcak hali karşılasın istedim. VIP pakette 5 seçili anı ve özel notumuz
-        kalıcı olarak burada saklanıyor.
-      </p>
-      <p class="sign">— Her zaman seninle, Kerem</p>
-    </section>
-
-    <div class="section-title">
-      <h3>Seçili Anılar</h3>
-      <span>VIP • 5 Fotoğraf</span>
-    </div>
-
-    <section class="gallery" id="gallery"></section>
-
-    <footer>
-      Bizim Hikayemiz • Örnek VIP Demo Sayfası
-    </footer>
-  </main>
-
-  <script>
-    // Müşteriye göre düzenlenecek alanlar
-    const SECRET_DATE = "14.02.2024";
-    const START_DATE = new Date("2024-02-14T00:00:00");
-    const VIP_PHOTOS = [
-      {
-        src: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80",
-        caption: "01 • İlk bakış, aynı akşam"
-      },
-      {
-        src: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80",
-        caption: "02 • Hiç planlanmayan o yürüyüş"
-      },
-      {
-        src: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80",
-        caption: "03 • Küçük bir not, büyük bir gülümseme"
-      },
-      {
-        src: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=800&q=80",
-        caption: "04 • Kahve molaları ve uzun sohbetler"
-      },
-      {
-        src: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80",
-        caption: "05 • Yeni sayfamızın ilk karesi"
-      }
-    ];
-
-    function unlock() {
-      const val = document.getElementById("pass-input").value.trim();
-      const err = document.getElementById("error-msg");
-      if (val === SECRET_DATE) {
-        document.getElementById("lock-screen").style.display = "none";
-        document.getElementById("vault").style.display = "block";
-        renderGallery();
-        updateCounter();
-        setInterval(updateCounter, 1000);
-      } else {
-        err.textContent = "Tarih eşleşmedi. Demo için 14.02.2024 dene.";
-      }
-    }
-
-    document.getElementById("pass-input").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") unlock();
-    });
-
-    function renderGallery() {
-      const gallery = document.getElementById("gallery");
-      gallery.innerHTML = VIP_PHOTOS.map(p => `
-        <article class="photo-card">
-          <img src="${p.src}" alt="${p.caption}" loading="lazy" />
-          <div class="caption">${p.caption}</div>
-        </article>
-      `).join("");
-    }
-
-    function updateCounter() {
-      const now = new Date();
-      const diff = Math.max(0, now - START_DATE);
-      const totalSec = Math.floor(diff / 1000);
-      document.getElementById("days").textContent = Math.floor(totalSec / 86400);
-      document.getElementById("hours").textContent = Math.floor((totalSec % 86400) / 3600);
-      document.getElementById("minutes").textContent = Math.floor((totalSec % 3600) / 60);
-      document.getElementById("seconds").textContent = totalSec % 60;
-    }
-
-    function toggleMusic() {
-      const audio = document.getElementById("bg-audio");
-      const btn = document.getElementById("music-toggle");
-      if (!audio.src) {
-        btn.textContent = "MP3 Yok (Demo)";
-        return;
-      }
-      if (audio.paused) {
-        audio.play();
-        btn.textContent = "❚❚ Duraklat";
-      } else {
-        audio.pause();
-        btn.textContent = "▶ Çal";
-      }
-    }
-  </script>
-</body>
-</html>
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11
