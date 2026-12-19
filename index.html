@@ -230,4 +230,70 @@
     <div class="counter">
       <div class="stat"><strong id="d">0</strong><span>Gün</span></div>
       <div class="stat"><strong id="h">0</strong><span>Saat</span></div>
-      <div class="stat"><strong id="m">0</strong><span>
+      <div class="stat"><strong id="m">0</strong><span>Dakika</span></div>
+      <div class="stat"><strong id="s">0</strong><span>Saniye</span></div>
+    </div>
+
+    <h3 class="sec" id="mektup">Kişisel Not</h3>
+    <div class="letter">
+      <p>İlk paketteki temel hatıra alanının devamında, bu sayfa ikinize ait en özel anları tek yerde toplar.</p>
+      <p><strong>— Kerem</strong></p>
+    </div>
+
+    <h3 class="sec" id="galeri">VIP Galeri (5 Fotoğraf)</h3>
+    <div class="grid5">
+      <div class="card"><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80" alt="" /><div>01 • Gün batımı</div></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80" alt="" /><div>02 • Küçük not</div></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=800&q=80" alt="" /><div>03 • Kahve molası</div></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80" alt="" /><div>04 • Özel kare</div></div>
+      <div class="card"><img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80" alt="" /><div>05 • Son durak</div></div>
+    </div>
+
+    <h3 class="sec" id="paketler">İlk Paket (Standart) vs VIP</h3>
+    <div class="pkgs">
+      <div class="pkg">
+        <h4>Standart Paket</h4>
+        <div class="price">1.350 TL • Ücretsiz Kargo</div>
+        <ul>
+          <li>QR kodlu plaket</li>
+          <li>Tarih şifreli giriş</li>
+          <li>Canlı sayaç &amp; mektup</li>
+          <li>2 fotoğraf</li>
+        </ul>
+      </div>
+      <div class="pkg vip">
+        <h4>VIP Paket</h4>
+        <div class="price">1.690 TL • Ücretsiz Kargo</div>
+        <ul>
+          <li>Standart paketteki her şey</li>
+          <li>5 fotoğraf galerisi</li>
+          <li>Zaman çizelgesi &amp; müzik alanı</li>
+          <li>Öncelikli revize</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function unlock() {
+      var val = document.getElementById("pin").value.trim();
+      if (val === "14.02.2024") {
+        document.getElementById("lock").style.display = "none";
+      } else {
+        document.getElementById("err").textContent = "Şifre hatalı: 14.02.2024";
+      }
+    }
+    var start = new Date("2024-02-14T00:00:00").getTime();
+    function tick() {
+      var diff = Math.max(0, Date.now() - start);
+      var sec = Math.floor(diff / 1000);
+      document.getElementById("d").textContent = Math.floor(sec / 86400);
+      document.getElementById("h").textContent = Math.floor((sec % 86400) / 3600);
+      document.getElementById("m").textContent = Math.floor((sec % 3600) / 60);
+      document.getElementById("s").textContent = sec % 60;
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
