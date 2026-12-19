@@ -3,290 +3,248 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bizim Hikayemiz — VIP Demo</title>
+  <title>Bizim Hikayemiz</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f7f2ec;
+      background: #f6f1eb;
       color: #1f1917;
       line-height: 1.6;
     }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 24px 18px 64px; }
 
-    /* Kilit */
+    /* Tarih Şifresi (Standart temel) */
     #lock {
       position: fixed;
       inset: 0;
-      background: #f7f2ec;
+      background: #f6f1eb;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 99;
+      z-index: 50;
     }
-    .lock-box {
+    .lock-card {
       width: 100%;
-      max-width: 400px;
+      max-width: 380px;
       background: #fff;
-      border: 1px solid #e3d9ce;
-      border-radius: 22px;
+      border: 1px solid #e5dcd2;
+      border-radius: 20px;
       padding: 28px 22px;
       text-align: center;
-      box-shadow: 0 14px 36px rgba(0,0,0,0.06);
     }
-    .tag {
-      display: inline-block;
-      background: #fae9ec;
-      color: #a83e50;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-    .lock-box h1 { font-size: 30px; margin-bottom: 6px; }
-    .lock-box p { font-size: 14px; color: #665b55; margin-bottom: 16px; }
-    .lock-box input {
+    .lock-card h1 { font-size: 28px; margin-bottom: 6px; }
+    .lock-card p { font-size: 14px; color: #6c6059; margin-bottom: 16px; }
+    .lock-card input {
       width: 100%;
       padding: 13px;
+      border: 1px solid #cfc2b4;
       border-radius: 12px;
-      border: 1px solid #cbbda9;
       font-size: 16px;
       text-align: center;
       margin-bottom: 10px;
     }
     .btn {
       width: 100%;
-      padding: 13px 16px;
+      padding: 13px;
       border: 0;
       border-radius: 12px;
       background: #1f1917;
       color: #fff;
-      font-weight: 700;
-      font-size: 14px;
+      font-size: 15px;
+      font-weight: 600;
       cursor: pointer;
     }
     .err { color: #b42318; font-size: 13px; margin-top: 8px; min-height: 18px; }
-    .hint { font-size: 12px; color: #786c65; margin-top: 8px; }
 
-    /* Üst */
-    header {
-      background: #fff;
-      border-bottom: 1px solid #e6ddd3;
-      padding: 14px 18px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-    .head-in {
-      max-width: 980px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    .brand { font-size: 20px; font-weight: 800; }
-    .head-links { display: flex; gap: 14px; font-size: 13px; }
-    .head-links a { color: #4c423d; text-decoration: none; font-weight: 600; }
+    /* Sayfa Akışı */
+    .wrap { max-width: 680px; margin: 0 auto; padding: 28px 18px 70px; }
+    .top { text-align: center; padding: 14px 0 24px; border-bottom: 1px solid #e5dcd2; margin-bottom: 24px; }
+    .top small { letter-spacing: 2px; text-transform: uppercase; color: #8c5a46; font-weight: 700; font-size: 11px; }
+    .top h1 { font-size: 36px; margin: 6px 0; }
+    .top p { color: #6c6059; font-size: 14px; }
 
-    /* Kartlar */
-    .hero {
-      background: #fff;
-      border: 1px solid #e6ddd3;
-      border-radius: 24px;
-      padding: 28px 22px;
-      margin-top: 18px;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 22px;
-      align-items: center;
-    }
-    .hero h2 { font-size: 38px; line-height: 1.08; margin: 10px 0 12px; }
-    .hero p { color: #5f544e; font-size: 15px; }
-    .plaque {
-      background: #fbf8f5;
-      border: 1px solid #e6ddd3;
-      border-radius: 18px;
-      padding: 14px;
-      text-align: center;
-    }
-    .plaque img { width: 100%; height: 220px; object-fit: cover; border-radius: 12px; }
-    .plaque strong { display: block; margin-top: 10px; font-size: 16px; }
-    .plaque span { font-size: 12px; color: #786c65; }
-
-    h3.sec { font-size: 26px; margin: 34px 0 14px; }
-
-    /* Sayaç */
-    .counter {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
-    .stat {
-      background: #fff;
-      border: 1px solid #e6ddd3;
-      border-radius: 16px;
-      padding: 18px 10px;
-      text-align: center;
-    }
-    .stat strong { display: block; font-size: 28px; color: #a83e50; }
-    .stat span { font-size: 12px; color: #6c615b; }
-
-    /* Mektup */
-    .letter {
-      background: #fff;
-      border: 1px solid #e6ddd3;
-      border-radius: 20px;
-      padding: 24px;
-    }
-    .letter p { margin-bottom: 10px; }
-
-    /* 5'li VIP Galeri */
-    .grid5 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-    }
     .card {
       background: #fff;
-      border: 1px solid #e6ddd3;
-      border-radius: 16px;
-      overflow: hidden;
-    }
-    .card img { width: 100%; height: 190px; object-fit: cover; display: block; }
-    .card div { padding: 10px 12px; font-size: 13px; color: #544943; }
-
-    /* Paket Karşılaştırma */
-    .pkgs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-    .pkg {
-      background: #fff;
-      border: 1px solid #e6ddd3;
+      border: 1px solid #e5dcd2;
       border-radius: 20px;
-      padding: 22px;
+      padding: 20px;
+      margin-bottom: 18px;
     }
-    .pkg.vip { border-color: #a83e50; }
-    .pkg h4 { font-size: 22px; margin-bottom: 4px; }
-    .price { color: #a83e50; font-weight: 700; font-size: 14px; margin-bottom: 12px; }
-    .pkg ul { padding-left: 18px; display: grid; gap: 6px; font-size: 14px; }
+    .card h2 { font-size: 20px; margin-bottom: 12px; }
 
-    @media (max-width: 720px) {
-      .hero, .pkgs { grid-template-columns: 1fr; }
+    /* Canlı Sayaç (Standart) */
+    .counter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .box { background: #faf6f1; border-radius: 12px; padding: 12px 6px; text-align: center; }
+    .box strong { display: block; font-size: 22px; color: #8c5a46; }
+    .box span { font-size: 11px; color: #6c6059; }
+
+    /* Mektup (Standart) */
+    .letter p { color: #362e2a; font-size: 15px; margin-bottom: 10px; }
+    .sig { font-style: italic; color: #8c5a46; }
+
+    /* VIP Müzik Satırı */
+    .music { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .music-btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      background: #8c5a46;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* VIP 5 Fotoğraf */
+    .photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .photo { border-radius: 14px; overflow: hidden; border: 1px solid #ece3d9; background: #faf6f1; cursor: pointer; }
+    .photo.wide { grid-column: span 2; }
+    .photo img { width: 100%; height: 210px; object-fit: cover; display: block; }
+    .photo.wide img { height: 260px; }
+    .photo span { display: block; padding: 8px 10px; font-size: 12px; color: #5f544e; }
+
+    /* VIP Zaman Çizelgesi */
+    .step { border-left: 2px solid #8c5a46; padding-left: 14px; margin-bottom: 14px; }
+    .step:last-child { margin-bottom: 0; }
+    .step small { font-size: 11px; font-weight: 700; color: #8c5a46; }
+    .step h3 { font-size: 16px; margin: 2px 0; }
+    .step p { font-size: 14px; color: #5f544e; }
+
+    /* Lightbox */
+    #lb {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 90;
+    }
+    #lb.open { display: flex; }
+    #lb img { max-width: 100%; max-height: 85vh; border-radius: 14px; }
+
+    @media (max-width: 520px) {
       .counter { grid-template-columns: repeat(2, 1fr); }
-      .head-links { display: none; }
+      .photos { grid-template-columns: 1fr; }
+      .photo.wide { grid-column: span 1; }
     }
   </style>
 </head>
 <body>
 
+  <!-- Tarih Kilidi -->
   <div id="lock">
-    <div class="lock-box">
-      <div class="tag">VIP PAKET • ÖRNEK SAYFA</div>
+    <div class="lock-card">
       <h1>Defne &amp; Kerem</h1>
-      <p>Özel tarihinizle açılan dijital anı sayfası.</p>
+      <p>Hikâyeyi açmak için özel tarihinizi girin.</p>
       <input id="pin" type="text" value="14.02.2024" maxlength="10" />
-      <button class="btn" onclick="unlock()">Hikâyeyi Aç</button>
+      <button class="btn" onclick="unlock()">Aç</button>
       <div id="err" class="err"></div>
-      <div class="hint">Demo şifresi: <strong>14.02.2024</strong></div>
     </div>
   </div>
 
-  <header>
-    <div class="head-in">
-      <div class="brand">Bizim Hikayemiz</div>
-      <nav class="head-links">
-        <a href="#sayac">Sayaç</a>
-        <a href="#mektup">Mektup</a>
-        <a href="#galeri">5 Fotoğraf</a>
-        <a href="#paketler">Paketler</a>
-      </nav>
-    </div>
-  </header>
-
   <main class="wrap">
-    <section class="hero">
-      <div>
-        <div class="tag">Standart + VIP Tüm İçerik</div>
-        <h2>Plaketi okut, hikâyeniz açılsın.</h2>
-        <p>
-          İlk (Standart) paketteki tarih şifreli giriş, canlı sayaç ve mektubun üzerine
-          VIP pakette 5 seçili fotoğraf, zaman çizelgesi ve genişletilmiş sunum eklenir.
-        </p>
-      </div>
-      <div class="plaque">
-        <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80" alt="Plaket örneği" />
-        <strong>Defne &amp; Kerem</strong>
-        <span>14.02.2024 • QR Kodlu Masaüstü Plaket</span>
+    <div class="top">
+      <small>Bizim Hikayemiz • VIP</small>
+      <h1>Defne &amp; Kerem</h1>
+      <p>14.02.2024</p>
+    </div>
+
+    <!-- Standart: Sayaç -->
+    <section class="card">
+      <h2>Birlikte Geçen Zaman</h2>
+      <div class="counter">
+        <div class="box"><strong id="d">0</strong><span>Gün</span></div>
+        <div class="box"><strong id="h">0</strong><span>Saat</span></div>
+        <div class="box"><strong id="m">0</strong><span>Dakika</span></div>
+        <div class="box"><strong id="s">0</strong><span>Saniye</span></div>
       </div>
     </section>
 
-    <h3 class="sec" id="sayac">Birlikte Geçen Zaman</h3>
-    <div class="counter">
-      <div class="stat"><strong id="d">0</strong><span>Gün</span></div>
-      <div class="stat"><strong id="h">0</strong><span>Saat</span></div>
-      <div class="stat"><strong id="m">0</strong><span>Dakika</span></div>
-      <div class="stat"><strong id="s">0</strong><span>Saniye</span></div>
-    </div>
+    <!-- Standart: Mektup -->
+    <section class="card letter">
+      <h2>Notumuz</h2>
+      <p>Bu sayfa seninle başlayan en güzel günlerin devamı. Her açtığında aynı hissi bıraksın diye burada.</p>
+      <p class="sig">— Kerem</p>
+    </section>
 
-    <h3 class="sec" id="mektup">Kişisel Not</h3>
-    <div class="letter">
-      <p>İlk paketteki temel hatıra alanının devamında, bu sayfa ikinize ait en özel anları tek yerde toplar.</p>
-      <p><strong>— Kerem</strong></p>
-    </div>
-
-    <h3 class="sec" id="galeri">VIP Galeri (5 Fotoğraf)</h3>
-    <div class="grid5">
-      <div class="card"><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80" alt="" /><div>01 • Gün batımı</div></div>
-      <div class="card"><img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80" alt="" /><div>02 • Küçük not</div></div>
-      <div class="card"><img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=800&q=80" alt="" /><div>03 • Kahve molası</div></div>
-      <div class="card"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80" alt="" /><div>04 • Özel kare</div></div>
-      <div class="card"><img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80" alt="" /><div>05 • Son durak</div></div>
-    </div>
-
-    <h3 class="sec" id="paketler">İlk Paket (Standart) vs VIP</h3>
-    <div class="pkgs">
-      <div class="pkg">
-        <h4>Standart Paket</h4>
-        <div class="price">1.350 TL • Ücretsiz Kargo</div>
-        <ul>
-          <li>QR kodlu plaket</li>
-          <li>Tarih şifreli giriş</li>
-          <li>Canlı sayaç &amp; mektup</li>
-          <li>2 fotoğraf</li>
-        </ul>
+    <!-- VIP: Şarkı / Ses -->
+    <section class="card music">
+      <div>
+        <h2 style="margin-bottom:2px;">Bizim Şarkımız</h2>
+        <p style="font-size:13px;color:#6c6059;">VIP sayfa içi müzik alanı</p>
       </div>
-      <div class="pkg vip">
-        <h4>VIP Paket</h4>
-        <div class="price">1.690 TL • Ücretsiz Kargo</div>
-        <ul>
-          <li>Standart paketteki her şey</li>
-          <li>5 fotoğraf galerisi</li>
-          <li>Zaman çizelgesi &amp; müzik alanı</li>
-          <li>Öncelikli revize</li>
-        </ul>
+      <button class="music-btn" id="mBtn" onclick="toggleAudio()">▶ Çal</button>
+      <audio id="aud" loop></audio>
+    </section>
+
+    <!-- VIP: 5 Fotoğraf -->
+    <section class="card">
+      <h2>Anılarımız</h2>
+      <div class="photos" id="photos"></div>
+    </section>
+
+    <!-- VIP: Zaman Çizelgesi -->
+    <section class="card">
+      <h2>Hikâye Durakları</h2>
+      <div class="step">
+        <small>14.02.2024</small>
+        <h3>İlk Gün</h3>
+        <p>Her şeyin başladığı o akşam.</p>
       </div>
-    </div>
+      <div class="step">
+        <small>Yaz</small>
+        <h3>Yol &amp; Kahve</h3>
+        <p>Plansız kaçamaklar ve en sevilen kareler.</p>
+      </div>
+      <div class="step">
+        <small>Bugün</small>
+        <h3>Yeni Sayfa</h3>
+        <p>Plaketten tek okutmayla açılan hatıra.</p>
+      </div>
+    </section>
   </main>
 
+  <div id="lb" onclick="this.classList.remove('open')">
+    <img id="lbImg" src="" alt="" />
+  </div>
+
   <script>
+    const PASS = "14.02.2024";
+    const START = new Date("2024-02-14T00:00:00").getTime();
+    const ITEMS = [
+      { src: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1000&q=80", cap: "01 • Biz", wide: true },
+      { src: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80", cap: "02 • Gün batımı" },
+      { src: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80", cap: "03 • Küçük not" },
+      { src: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=800&q=80", cap: "04 • Kahve" },
+      { src: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80", cap: "05 • Son kare" }
+    ];
+
     function unlock() {
-      var val = document.getElementById("pin").value.trim();
-      if (val === "14.02.2024") {
+      if (document.getElementById("pin").value.trim() === PASS) {
         document.getElementById("lock").style.display = "none";
       } else {
-        document.getElementById("err").textContent = "Şifre hatalı: 14.02.2024";
+        document.getElementById("err").textContent = "Tarih hatalı.";
       }
     }
-    var start = new Date("2024-02-14T00:00:00").getTime();
+
+    document.getElementById("photos").innerHTML = ITEMS.map(i => `
+      <div class="photo ${i.wide ? "wide" : ""}" onclick="openLb('${i.src}')">
+        <img src="${i.src}" alt="${i.cap}" loading="lazy" />
+        <span>${i.cap}</span>
+      </div>
+    `).join("");
+
+    function openLb(src) {
+      document.getElementById("lbImg").src = src;
+      document.getElementById("lb").classList.add("open");
+    }
+
     function tick() {
-      var diff = Math.max(0, Date.now() - start);
-      var sec = Math.floor(diff / 1000);
+      const diff = Math.max(0, Date.now() - START);
+      const sec = Math.floor(diff / 1000);
       document.getElementById("d").textContent = Math.floor(sec / 86400);
       document.getElementById("h").textContent = Math.floor((sec % 86400) / 3600);
       document.getElementById("m").textContent = Math.floor((sec % 3600) / 60);
@@ -294,6 +252,14 @@
     }
     tick();
     setInterval(tick, 1000);
+
+    function toggleAudio() {
+      const a = document.getElementById("aud");
+      const b = document.getElementById("mBtn");
+      if (!a.src) { b.textContent = "MP3 Yok"; return; }
+      if (a.paused) { a.play(); b.textContent = "❚❚ Duraklat"; }
+      else { a.pause(); b.textContent = "▶ Çal"; }
+    }
   </script>
 </body>
 </html>
