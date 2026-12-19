@@ -4,62 +4,230 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bizim Hikayemiz — VIP Demo</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #faf7f4;
-      --paper: #ffffff;
-      --ink: #1e1816;
-      --muted: #6c615b;
-      --rose: #b84a5a;
-      --rose-soft: #f7eaed;
-      --gold: #a97c3b;
-      --line: rgba(30, 24, 22, 0.1);
-      --shadow: 0 20px 50px rgba(30, 24, 22, 0.08);
-    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
     body {
-      font-family: "Plus Jakarta Sans", sans-serif;
-      background:
-        radial-gradient(circle at 15% 0%, rgba(184, 74, 90, 0.09), transparent 42%),
-        radial-gradient(circle at 88% 12%, rgba(169, 124, 59, 0.11), transparent 45%),
-        var(--bg);
-      color: var(--ink);
-      line-height: 1.65;
-      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f7f2ec;
+      color: #1f1917;
+      line-height: 1.6;
     }
-    h1, h2, h3, .serif { font-family: "Cormorant Garamond", serif; font-weight: 600; letter-spacing: -0.01em; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 24px 18px 64px; }
 
-    /* Kilit Ekranı */
+    /* Kilit */
     #lock {
       position: fixed;
       inset: 0;
-      z-index: 100;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      background:
-        radial-gradient(circle at 50% 18%, rgba(184, 74, 90, 0.16), transparent 52%),
-        #f6f1ec;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
-    }
-    #lock.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-    .lock-card {
-      width: 100%;
-      max-width: 430px;
-      background: rgba(255,255,255,0.92);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      padding: 36px 28px;
-      text-align: center;
-      box-shadow: var(--shadow);
-    }
-    .pill {
-      display: inline-flex;
+      background: #f7f2ec;
+      display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 11
+      justify-content: center;
+      padding: 20px;
+      z-index: 99;
+    }
+    .lock-box {
+      width: 100%;
+      max-width: 400px;
+      background: #fff;
+      border: 1px solid #e3d9ce;
+      border-radius: 22px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.06);
+    }
+    .tag {
+      display: inline-block;
+      background: #fae9ec;
+      color: #a83e50;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .lock-box h1 { font-size: 30px; margin-bottom: 6px; }
+    .lock-box p { font-size: 14px; color: #665b55; margin-bottom: 16px; }
+    .lock-box input {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      border: 1px solid #cbbda9;
+      font-size: 16px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: 0;
+      border-radius: 12px;
+      background: #1f1917;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .err { color: #b42318; font-size: 13px; margin-top: 8px; min-height: 18px; }
+    .hint { font-size: 12px; color: #786c65; margin-top: 8px; }
+
+    /* Üst */
+    header {
+      background: #fff;
+      border-bottom: 1px solid #e6ddd3;
+      padding: 14px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .head-in {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand { font-size: 20px; font-weight: 800; }
+    .head-links { display: flex; gap: 14px; font-size: 13px; }
+    .head-links a { color: #4c423d; text-decoration: none; font-weight: 600; }
+
+    /* Kartlar */
+    .hero {
+      background: #fff;
+      border: 1px solid #e6ddd3;
+      border-radius: 24px;
+      padding: 28px 22px;
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 22px;
+      align-items: center;
+    }
+    .hero h2 { font-size: 38px; line-height: 1.08; margin: 10px 0 12px; }
+    .hero p { color: #5f544e; font-size: 15px; }
+    .plaque {
+      background: #fbf8f5;
+      border: 1px solid #e6ddd3;
+      border-radius: 18px;
+      padding: 14px;
+      text-align: center;
+    }
+    .plaque img { width: 100%; height: 220px; object-fit: cover; border-radius: 12px; }
+    .plaque strong { display: block; margin-top: 10px; font-size: 16px; }
+    .plaque span { font-size: 12px; color: #786c65; }
+
+    h3.sec { font-size: 26px; margin: 34px 0 14px; }
+
+    /* Sayaç */
+    .counter {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .stat {
+      background: #fff;
+      border: 1px solid #e6ddd3;
+      border-radius: 16px;
+      padding: 18px 10px;
+      text-align: center;
+    }
+    .stat strong { display: block; font-size: 28px; color: #a83e50; }
+    .stat span { font-size: 12px; color: #6c615b; }
+
+    /* Mektup */
+    .letter {
+      background: #fff;
+      border: 1px solid #e6ddd3;
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .letter p { margin-bottom: 10px; }
+
+    /* 5'li VIP Galeri */
+    .grid5 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e6ddd3;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .card img { width: 100%; height: 190px; object-fit: cover; display: block; }
+    .card div { padding: 10px 12px; font-size: 13px; color: #544943; }
+
+    /* Paket Karşılaştırma */
+    .pkgs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .pkg {
+      background: #fff;
+      border: 1px solid #e6ddd3;
+      border-radius: 20px;
+      padding: 22px;
+    }
+    .pkg.vip { border-color: #a83e50; }
+    .pkg h4 { font-size: 22px; margin-bottom: 4px; }
+    .price { color: #a83e50; font-weight: 700; font-size: 14px; margin-bottom: 12px; }
+    .pkg ul { padding-left: 18px; display: grid; gap: 6px; font-size: 14px; }
+
+    @media (max-width: 720px) {
+      .hero, .pkgs { grid-template-columns: 1fr; }
+      .counter { grid-template-columns: repeat(2, 1fr); }
+      .head-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="lock">
+    <div class="lock-box">
+      <div class="tag">VIP PAKET • ÖRNEK SAYFA</div>
+      <h1>Defne &amp; Kerem</h1>
+      <p>Özel tarihinizle açılan dijital anı sayfası.</p>
+      <input id="pin" type="text" value="14.02.2024" maxlength="10" />
+      <button class="btn" onclick="unlock()">Hikâyeyi Aç</button>
+      <div id="err" class="err"></div>
+      <div class="hint">Demo şifresi: <strong>14.02.2024</strong></div>
+    </div>
+  </div>
+
+  <header>
+    <div class="head-in">
+      <div class="brand">Bizim Hikayemiz</div>
+      <nav class="head-links">
+        <a href="#sayac">Sayaç</a>
+        <a href="#mektup">Mektup</a>
+        <a href="#galeri">5 Fotoğraf</a>
+        <a href="#paketler">Paketler</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="tag">Standart + VIP Tüm İçerik</div>
+        <h2>Plaketi okut, hikâyeniz açılsın.</h2>
+        <p>
+          İlk (Standart) paketteki tarih şifreli giriş, canlı sayaç ve mektubun üzerine
+          VIP pakette 5 seçili fotoğraf, zaman çizelgesi ve genişletilmiş sunum eklenir.
+        </p>
+      </div>
+      <div class="plaque">
+        <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80" alt="Plaket örneği" />
+        <strong>Defne &amp; Kerem</strong>
+        <span>14.02.2024 • QR Kodlu Masaüstü Plaket</span>
+      </div>
+    </section>
+
+    <h3 class="sec" id="sayac">Birlikte Geçen Zaman</h3>
+    <div class="counter">
+      <div class="stat"><strong id="d">0</strong><span>Gün</span></div>
+      <div class="stat"><strong id="h">0</strong><span>Saat</span></div>
+      <div class="stat"><strong id="m">0</strong><span>
