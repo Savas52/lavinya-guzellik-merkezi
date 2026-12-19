@@ -2,264 +2,874 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bizim Hikayemiz</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Defne & Kerem | Sonsuz Hikayemiz — VIP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold: #e7c285;
+      --gold-light: #faebd0;
+      --gold-border: rgba(231, 194, 133, 0.34);
+      --rose: #d96b82;
+      --text-main: #faf5ef;
+      --text-muted: #c6b9cc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f6f1eb;
-      color: #1f1917;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(126, 62, 118, 0.34) 0%, transparent 52%),
+        radial-gradient(circle at 15% 35%, rgba(231, 194, 133, 0.12) 0%, transparent 45%),
+        linear-gradient(180deg, #170e24 0%, #0d0814 55%, #07050c 100%);
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
       line-height: 1.6;
     }
 
-    /* Tarih Şifresi (Standart temel) */
-    #lock {
+    /* Giriş Ekranı */
+    #giris-ekrani {
       position: fixed;
       inset: 0;
-      background: #f6f1eb;
+      z-index: 999;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      z-index: 50;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(135, 65, 122, 0.32) 0%, transparent 58%),
+        radial-gradient(circle at center, #1b1129 0%, #08050d 100%);
     }
-    .lock-card {
+
+    .kutu {
       width: 100%;
-      max-width: 380px;
-      background: #fff;
-      border: 1px solid #e5dcd2;
-      border-radius: 20px;
-      padding: 28px 22px;
+      max-width: 390px;
+      background: linear-gradient(165deg, rgba(42, 27, 61, 0.92), rgba(16, 11, 24, 0.97));
+      border: 1px solid var(--gold-border);
+      border-radius: 28px;
+      padding: 36px 24px 30px;
       text-align: center;
-    }
-    .lock-card h1 { font-size: 28px; margin-bottom: 6px; }
-    .lock-card p { font-size: 14px; color: #6c6059; margin-bottom: 16px; }
-    .lock-card input {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid #cfc2b4;
-      border-radius: 12px;
-      font-size: 16px;
-      text-align: center;
-      margin-bottom: 10px;
-    }
-    .btn {
-      width: 100%;
-      padding: 13px;
-      border: 0;
-      border-radius: 12px;
-      background: #1f1917;
-      color: #fff;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .err { color: #b42318; font-size: 13px; margin-top: 8px; min-height: 18px; }
-
-    /* Sayfa Akışı */
-    .wrap { max-width: 680px; margin: 0 auto; padding: 28px 18px 70px; }
-    .top { text-align: center; padding: 14px 0 24px; border-bottom: 1px solid #e5dcd2; margin-bottom: 24px; }
-    .top small { letter-spacing: 2px; text-transform: uppercase; color: #8c5a46; font-weight: 700; font-size: 11px; }
-    .top h1 { font-size: 36px; margin: 6px 0; }
-    .top p { color: #6c6059; font-size: 14px; }
-
-    .card {
-      background: #fff;
-      border: 1px solid #e5dcd2;
-      border-radius: 20px;
-      padding: 20px;
-      margin-bottom: 18px;
-    }
-    .card h2 { font-size: 20px; margin-bottom: 12px; }
-
-    /* Canlı Sayaç (Standart) */
-    .counter { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-    .box { background: #faf6f1; border-radius: 12px; padding: 12px 6px; text-align: center; }
-    .box strong { display: block; font-size: 22px; color: #8c5a46; }
-    .box span { font-size: 11px; color: #6c6059; }
-
-    /* Mektup (Standart) */
-    .letter p { color: #362e2a; font-size: 15px; margin-bottom: 10px; }
-    .sig { font-style: italic; color: #8c5a46; }
-
-    /* VIP Müzik Satırı */
-    .music { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .music-btn {
-      border: 0;
-      border-radius: 10px;
-      padding: 10px 14px;
-      background: #8c5a46;
-      color: #fff;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.8), 0 0 40px rgba(231, 194, 133, 0.12);
     }
 
-    /* VIP 5 Fotoğraf */
-    .photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .photo { border-radius: 14px; overflow: hidden; border: 1px solid #ece3d9; background: #faf6f1; cursor: pointer; }
-    .photo.wide { grid-column: span 2; }
-    .photo img { width: 100%; height: 210px; object-fit: cover; display: block; }
-    .photo.wide img { height: 260px; }
-    .photo span { display: block; padding: 8px 10px; font-size: 12px; color: #5f544e; }
-
-    /* VIP Zaman Çizelgesi */
-    .step { border-left: 2px solid #8c5a46; padding-left: 14px; margin-bottom: 14px; }
-    .step:last-child { margin-bottom: 0; }
-    .step small { font-size: 11px; font-weight: 700; color: #8c5a46; }
-    .step h3 { font-size: 16px; margin: 2px 0; }
-    .step p { font-size: 14px; color: #5f544e; }
-
-    /* Lightbox */
-    #lb {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.86);
-      display: none;
+    .kilit-rozet {
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(231, 194, 133, 0.22), rgba(231, 194, 133, 0.04));
+      border: 1px solid var(--gold-border);
+      display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px;
-      z-index: 90;
+      font-size: 26px;
+      color: var(--gold-light);
+      box-shadow: 0 0 28px rgba(231, 194, 133, 0.24);
     }
-    #lb.open { display: flex; }
-    #lb img { max-width: 100%; max-height: 85vh; border-radius: 14px; }
 
-    @media (max-width: 520px) {
-      .counter { grid-template-columns: repeat(2, 1fr); }
-      .photos { grid-template-columns: 1fr; }
-      .photo.wide { grid-column: span 1; }
+    .ust-etiket {
+      font-size: 10px;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .vip-rozet {
+      display: inline-block;
+      font-size: 9px;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #17101e;
+      background: linear-gradient(135deg, #f3d49b 0%, #c89950 100%);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .kutu h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+      line-height: 1.1;
+    }
+
+    .kutu p {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+
+    .tarih-input {
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 15px;
+      border: 1px solid var(--gold-border);
+      background: rgba(10, 7, 15, 0.88);
+      color: var(--gold-light);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 18px;
+      font-weight: 500;
+      text-align: center;
+      letter-spacing: 3px;
+      outline: none;
+      margin-bottom: 8px;
+    }
+
+    .tarih-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 18px rgba(231, 194, 133, 0.22);
+    }
+
+    .hata {
+      color: #ff859b;
+      font-size: 12px;
+      min-height: 18px;
+      margin-bottom: 8px;
+    }
+
+    .ac-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #f3d49b 0%, #c89950 100%);
+      color: #17101e;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(231, 194, 133, 0.28);
+    }
+
+    .yardim-btn {
+      margin-top: 16px;
+      background: none;
+      border: none;
+      color: var(--gold);
+      text-decoration: underline;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    /* Üst Müzik Çubuğu */
+    .muzik-bar {
+      display: none;
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 500px;
+      z-index: 60;
+      background: rgba(24, 15, 36, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--gold-border);
+      border-radius: 999px;
+      padding: 9px 14px 9px 18px;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
+    }
+
+    .muzik-bilgi {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .nota-simge {
+      color: var(--gold);
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .muzik-ad {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--gold-light);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .muzik-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-border);
+      background: rgba(231, 194, 133, 0.16);
+      color: var(--gold-light);
+      font-size: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Ana Sayfa */
+    #ana-sayfa {
+      display: none;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 78px 18px 68px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .hero h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.08;
+      background: linear-gradient(135deg, #fff6e5 0%, #e7c285 65%, #c59449 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 20px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .kart {
+      background: linear-gradient(160deg, rgba(35, 22, 50, 0.84), rgba(16, 11, 24, 0.92));
+      border: 1px solid var(--gold-border);
+      border-radius: 24px;
+      padding: 24px 18px;
+      margin-bottom: 22px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(231, 194, 133, 0.04);
+    }
+
+    .kart-baslik {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--gold-light);
+      text-align: center;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .kart-alt {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .sayac {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+
+    .sayac-kutu {
+      background: rgba(11, 8, 17, 0.82);
+      border: 1px solid rgba(231, 194, 133, 0.18);
+      border-radius: 16px;
+      padding: 14px 6px;
+    }
+
+    .sayac-sayi {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.05;
+    }
+
+    .sayac-ad {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    .foto-cerceve {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--gold-border);
+      background: #120b1b;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+      cursor: pointer;
+    }
+
+    .foto-cerceve img {
+      width: 100%;
+      max-height: 380px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .estetik-gorsel {
+      padding: 58px 22px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(217, 107, 130, 0.24), transparent 58%),
+        radial-gradient(circle at 50% 70%, rgba(231, 194, 133, 0.16), transparent 65%),
+        linear-gradient(155deg, #271638 0%, #120b1b 100%);
+    }
+
+    .estetik-kalp {
+      font-size: 46px;
+      color: #f28ca1;
+      text-shadow: 0 0 26px rgba(242, 140, 161, 0.65);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .estetik-soz {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 25px;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .estetik-not {
+      font-size: 11px;
+      letter-spacing: 1.2px;
+      color: var(--text-muted);
+    }
+
+    .foto-altyazi {
+      padding: 13px 16px;
+      background: rgba(10, 7, 15, 0.92);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      color: var(--gold-light);
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .foto-altyazi small {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      color: var(--gold);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    /* VIP 5 Fotoğraflı Galeri */
+    .vip-galeri {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .vip-kart {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--gold-border);
+      background: #120b1b;
+      cursor: pointer;
+    }
+
+    .vip-kart.genis {
+      grid-column: span 2;
+    }
+
+    .vip-kart img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .vip-kart.genis img {
+      height: 220px;
+    }
+
+    .vip-kart .estetik-gorsel {
+      padding: 32px 14px;
+    }
+
+    .vip-kart .estetik-kalp {
+      font-size: 30px;
+      margin-bottom: 6px;
+    }
+
+    .vip-kart .estetik-soz {
+      font-size: 18px;
+    }
+
+    .vip-altyazi {
+      padding: 9px 12px;
+      background: rgba(10, 7, 15, 0.92);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      color: var(--gold-light);
+    }
+
+    .hikaye-liste {
+      border-left: 1px solid var(--gold-border);
+      padding-left: 18px;
+      margin-left: 6px;
+    }
+
+    .hikaye-adim {
+      margin-bottom: 18px;
+    }
+
+    .hikaye-adim:last-child {
+      margin-bottom: 0;
+    }
+
+    .hikaye-tarih {
+      font-size: 11px;
+      letter-spacing: 1.6px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .hikaye-baslik {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin: 2px 0;
+    }
+
+    .hikaye-metin {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .mektup-alan {
+      text-align: center;
+    }
+
+    .muhur-btn {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 2px solid rgba(250, 235, 208, 0.45);
+      background: radial-gradient(circle at 30% 30%, #cf3b57, #6f1224);
+      color: var(--gold-light);
+      font-size: 30px;
+      cursor: pointer;
+      margin: 6px auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(207, 59, 87, 0.42);
+    }
+
+    #mektup-icerik {
+      display: none;
+      margin-top: 14px;
+      background: linear-gradient(180deg, #f9f0e2 0%, #efe1c9 100%);
+      color: #2b1f15;
+      padding: 22px 18px;
+      border-radius: 18px;
+      text-align: left;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      line-height: 1.6;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .mektup-imza {
+      margin-top: 14px;
+      text-align: right;
+      font-weight: 700;
+      font-style: italic;
+      color: #7d1f32;
+    }
+
+    /* VIP Lightbox */
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 950;
+      background: rgba(7, 5, 12, 0.94);
+      backdrop-filter: blur(10px);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 20px;
+      gap: 14px;
+    }
+
+    #lightbox.aktif {
+      display: flex;
+    }
+
+    #lightbox img {
+      max-width: 100%;
+      max-height: 70vh;
+      border-radius: 18px;
+      border: 1px solid var(--gold-border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+    }
+
+    .lb-altyazi {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      color: var(--gold-light);
+      text-align: center;
+    }
+
+    .lb-kontroller {
+      display: flex;
+      gap: 12px;
+    }
+
+    .lb-btn {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-border);
+      background: rgba(35, 22, 50, 0.9);
+      color: var(--gold-light);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .kalp {
+      position: fixed;
+      bottom: -24px;
+      color: var(--gold);
+      pointer-events: none;
+      z-index: 2;
+      text-shadow: 0 0 12px rgba(231, 194, 133, 0.55);
+      animation: yukari 8s linear infinite;
+    }
+
+    @keyframes yukari {
+      0% { transform: translateY(0) translateX(0); opacity: 0; }
+      15% { opacity: 0.85; }
+      50% { transform: translateY(-52vh) translateX(12px); opacity: 0.7; }
+      100% { transform: translateY(-108vh) translateX(-10px); opacity: 0; }
+    }
+
+    footer {
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-top: 18px;
+      opacity: 0.75;
     }
   </style>
 </head>
 <body>
 
-  <!-- Tarih Kilidi -->
-  <div id="lock">
-    <div class="lock-card">
-      <h1>Defne &amp; Kerem</h1>
-      <p>Hikâyeyi açmak için özel tarihinizi girin.</p>
-      <input id="pin" type="text" value="14.02.2024" maxlength="10" />
-      <button class="btn" onclick="unlock()">Aç</button>
-      <div id="err" class="err"></div>
+  <div id="giris-ekrani">
+    <div class="kutu">
+      <div class="kilit-rozet">♥</div>
+      <div class="ust-etiket">Özel Anı Kasası <span class="vip-rozet">VIP</span></div>
+      <h1>Defne & Kerem</h1>
+      <p>Hikayemize giriş yapmak için özel tarihimizi gir.</p>
+      <input type="text" id="sifre-girisi" class="tarih-input" placeholder="14.02.2024" maxlength="10" oninput="formatTarih(this)" />
+      <div class="hata" id="hata-yazisi"></div>
+      <button type="button" id="ac-butonu" class="ac-btn">Kilidi Aç</button>
+      <button type="button" id="hazir-butonu" class="yardim-btn">Demo Tarihi Yaz (14.02.2024)</button>
     </div>
   </div>
 
-  <main class="wrap">
-    <div class="top">
-      <small>Bizim Hikayemiz • VIP</small>
-      <h1>Defne &amp; Kerem</h1>
-      <p>14.02.2024</p>
+  <div class="muzik-bar" id="muzik-bar">
+    <div class="muzik-bilgi">
+      <span class="nota-simge">♪</span>
+      <span class="muzik-ad">Küçücük Dünyamda Bir Bilsen Seni • VIP</span>
     </div>
+    <button type="button" class="muzik-btn" id="muzik-butonu" onclick="muzikDegistir()">❚❚</button>
+  </div>
 
-    <!-- Standart: Sayaç -->
-    <section class="card">
-      <h2>Birlikte Geçen Zaman</h2>
-      <div class="counter">
-        <div class="box"><strong id="d">0</strong><span>Gün</span></div>
-        <div class="box"><strong id="h">0</strong><span>Saat</span></div>
-        <div class="box"><strong id="m">0</strong><span>Dakika</span></div>
-        <div class="box"><strong id="s">0</strong><span>Saniye</span></div>
+  <audio id="muzik-calar" loop preload="auto">
+    <source src="muzik.mp3" type="audio/mpeg" />
+  </audio>
+
+  <main id="ana-sayfa">
+    <section class="hero">
+      <div class="ust-etiket">Sonsuzluğa Atılan İlk Adım • VIP</div>
+      <h2>Defne & Kerem</h2>
+      <p>“Seninle geçen her saniye, ömrümün en güzel şiiri...”</p>
+
+      <div class="foto-cerceve" onclick="lightboxAc(0)">
+        <img src="foto1.jpg" alt="Çift Fotoğrafı 1" onerror="this.style.display='none'; document.getElementById('estetik-1').style.display='block';" />
+        <div id="estetik-1" class="estetik-gorsel" style="display:none;">
+          <div class="estetik-kalp">♥</div>
+          <div class="estetik-soz">“Gözlerinde bulduğum en güzel dünya...”</div>
+          <div class="estetik-not">foto1.jpg dosyası yüklendiğinde ilk fotoğrafınız burada görünür</div>
+        </div>
+        <div class="foto-altyazi">
+          <span>İlk bakışta başlayan o eşsiz hikaye...</span>
+          <small>Büyüt</small>
+        </div>
       </div>
     </section>
 
-    <!-- Standart: Mektup -->
-    <section class="card letter">
-      <h2>Notumuz</h2>
-      <p>Bu sayfa seninle başlayan en güzel günlerin devamı. Her açtığında aynı hissi bıraksın diye burada.</p>
-      <p class="sig">— Kerem</p>
+    <section class="kart">
+      <h3 class="kart-baslik">Birlikte Geçen Zamanımız</h3>
+      <p class="kart-alt">14 Şubat 2024'ten beri kalbim seninle atıyor</p>
+      <div class="sayac">
+        <div class="sayac-kutu"><div class="sayac-sayi" id="y-yil">0</div><div class="sayac-ad">Yıl</div></div>
+        <div class="sayac-kutu"><div class="sayac-sayi" id="y-ay">0</div><div class="sayac-ad">Ay</div></div>
+        <div class="sayac-kutu"><div class="sayac-sayi" id="y-gun">0</div><div class="sayac-ad">Gün</div></div>
+        <div class="sayac-kutu"><div class="sayac-sayi" id="y-saat">00</div><div class="sayac-ad">Saat</div></div>
+        <div class="sayac-kutu"><div class="sayac-sayi" id="y-dakika">00</div><div class="sayac-ad">Dakika</div></div>
+        <div class="sayac-kutu"><div class="sayac-sayi" id="y-saniye">00</div><div class="sayac-ad">Saniye</div></div>
+      </div>
     </section>
 
-    <!-- VIP: Şarkı / Ses -->
-    <section class="card music">
-      <div>
-        <h2 style="margin-bottom:2px;">Bizim Şarkımız</h2>
-        <p style="font-size:13px;color:#6c6059;">VIP sayfa içi müzik alanı</p>
-      </div>
-      <button class="music-btn" id="mBtn" onclick="toggleAudio()">▶ Çal</button>
-      <audio id="aud" loop></audio>
+    <!-- VIP 5 Fotoğraflı Galeri -->
+    <section class="kart">
+      <h3 class="kart-baslik">VIP Anı Albümü</h3>
+      <p class="kart-alt">Seçili 5 özel karemiz • Büyütmek için dokun</p>
+      <div class="vip-galeri" id="vip-galeri"></div>
     </section>
 
-    <!-- VIP: 5 Fotoğraf -->
-    <section class="card">
-      <h2>Anılarımız</h2>
-      <div class="photos" id="photos"></div>
+    <section class="kart">
+      <h3 class="kart-baslik">Hikayemizin İzleri</h3>
+      <p class="kart-alt">Unutulmaz anlarımızdan satır başları</p>
+      <div class="hikaye-liste">
+        <div class="hikaye-adim">
+          <div class="hikaye-tarih">14 ŞUBAT 2024</div>
+          <div class="hikaye-baslik">Gözlerinin İçinde Kaybolduğum Gün</div>
+          <div class="hikaye-metin">O gün zaman durdu; kalabalığın ortasında sadece senin sesini duydum.</div>
+        </div>
+        <div class="hikaye-adim">
+          <div class="hikaye-tarih">22 MART 2024</div>
+          <div class="hikaye-baslik">İlk Kahvemiz ve Bitmeyen Sohbetimiz</div>
+          <div class="hikaye-metin">Saatlerin nasıl geçtiğini anlamadığımız, gülüşünün aklıma kazındığı akşam.</div>
+        </div>
+        <div class="hikaye-adim">
+          <div class="hikaye-tarih">18 AĞUSTOS 2024</div>
+          <div class="hikaye-baslik">Birlikte İlk Gün Batımımız</div>
+          <div class="hikaye-metin">Elini tuttuğum an dünyanın bütün yorgunluğu omuzlarımdan kalktı.</div>
+        </div>
+        <div class="hikaye-adim">
+          <div class="hikaye-tarih">VIP HATIRA</div>
+          <div class="hikaye-baslik">Gece Yürüyüşü &amp; Şarkımız</div>
+          <div class="hikaye-metin">Aynı melodi çaldığında aklımıza ilk gelen o samimi akşam.</div>
+        </div>
+        <div class="hikaye-adim">
+          <div class="hikaye-tarih">SONSUZA DEK</div>
+          <div class="hikaye-baslik">Gelecekteki Tüm Yarınlarımız</div>
+          <div class="hikaye-metin">İyi ki varsın, iyi ki benim küçük dünyamın en büyük mucizesisin.</div>
+        </div>
+      </div>
     </section>
 
-    <!-- VIP: Zaman Çizelgesi -->
-    <section class="card">
-      <h2>Hikâye Durakları</h2>
-      <div class="step">
-        <small>14.02.2024</small>
-        <h3>İlk Gün</h3>
-        <p>Her şeyin başladığı o akşam.</p>
-      </div>
-      <div class="step">
-        <small>Yaz</small>
-        <h3>Yol &amp; Kahve</h3>
-        <p>Plansız kaçamaklar ve en sevilen kareler.</p>
-      </div>
-      <div class="step">
-        <small>Bugün</small>
-        <h3>Yeni Sayfa</h3>
-        <p>Plaketten tek okutmayla açılan hatıra.</p>
+    <section class="kart" style="padding: 14px;">
+      <div class="foto-cerceve" onclick="lightboxAc(1)">
+        <img src="foto2.jpg" alt="Çift Fotoğrafı 2" onerror="this.style.display='none'; document.getElementById('estetik-2').style.display='block';" />
+        <div id="estetik-2" class="estetik-gorsel" style="display:none;">
+          <div class="estetik-kalp">✦ ♥ ✦</div>
+          <div class="estetik-soz">“Yan yana olduğumuz her yer bize yuva.”</div>
+          <div class="estetik-not">foto2.jpg dosyası yüklendiğinde ikinci fotoğrafınız burada görünür</div>
+        </div>
+        <div class="foto-altyazi">
+          <span>El ele yürüdüğümüz her yol daha güzel.</span>
+          <small>Büyüt</small>
+        </div>
       </div>
     </section>
+
+    <section class="kart mektup-alan">
+      <h3 class="kart-baslik">Sana Özel Bir Not</h3>
+      <p class="kart-alt">Mektubu okumak için balmumu mühre dokun</p>
+      <button type="button" id="mektup-butonu" class="muhur-btn">♥</button>
+      <div id="mektup-icerik">
+        <p>Canım sevgilim, hayatıma girdiğin günden beri her sabah daha anlamlı, her gece daha huzurlu. Küçücük dünyamda bir bilsen seni nasıl sevdiğimi, kelimeler yetmez anlatmaya. İyi ki varsın, iyi ki benimlesin...</p>
+        <div class="mektup-imza">Seni her şeyden çok seven, Kerem</div>
+      </div>
+    </section>
+
+    <footer>Sonsuza dek seninle • VIP Dijital Anı Kasası</footer>
   </main>
 
-  <div id="lb" onclick="this.classList.remove('open')">
-    <img id="lbImg" src="" alt="" />
+  <div id="lightbox" onclick="lightboxKapat(event)">
+    <img id="lb-img" src="" alt="VIP Fotoğraf" />
+    <div class="lb-altyazi" id="lb-cap"></div>
+    <div class="lb-kontroller">
+      <button type="button" class="lb-btn" onclick="lightboxDegistir(-1)">← Önceki</button>
+      <button type="button" class="lb-btn" onclick="lightboxKapat()">Kapat</button>
+      <button type="button" class="lb-btn" onclick="lightboxDegistir(1)">Sonraki →</button>
+    </div>
   </div>
 
   <script>
-    const PASS = "14.02.2024";
-    const START = new Date("2024-02-14T00:00:00").getTime();
-    const ITEMS = [
-      { src: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1000&q=80", cap: "01 • Biz", wide: true },
-      { src: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=800&q=80", cap: "02 • Gün batımı" },
-      { src: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80", cap: "03 • Küçük not" },
-      { src: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=800&q=80", cap: "04 • Kahve" },
-      { src: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80", cap: "05 • Son kare" }
+    var dogruTarih = "14022024";
+    var baslangic = new Date("2024-02-14T00:00:00").getTime();
+    var muzikCaliniyor = false;
+    var aktifFotoIndex = 0;
+
+    var vipFotolar = [
+      { src: "foto1.jpg", alt: "01 • İlk bakışta başlayan o eşsiz hikaye", genis: true, soz: "Gözlerinde bulduğum en güzel dünya..." },
+      { src: "foto2.jpg", alt: "02 • El ele yürüdüğümüz her yol", genis: false, soz: "Yan yana olduğumuz her yer bize yuva." },
+      { src: "foto3.jpg", alt: "03 • İlk kahvemiz ve gülüşün", genis: false, soz: "Saatlerin durduğu o akşam..." },
+      { src: "foto4.jpg", alt: "04 • Gün batımında aynı kare", genis: false, soz: "Yorgunluğu unutturan an." },
+      { src: "foto5.jpg", alt: "05 • Bizim VIP hatıramız", genis: true, soz: "Tüm yarınlarımızı buraya bıraktım." }
     ];
 
-    function unlock() {
-      if (document.getElementById("pin").value.trim() === PASS) {
-        document.getElementById("lock").style.display = "none";
-      } else {
-        document.getElementById("err").textContent = "Tarih hatalı.";
+    function galeriOlustur() {
+      var alan = document.getElementById("vip-galeri");
+      alan.innerHTML = vipFotolar.map(function (f, idx) {
+        return (
+          '<div class="vip-kart ' + (f.genis ? 'genis' : '') + '" onclick="lightboxAc(' + idx + ')">' +
+            '<img src="' + f.src + '" alt="' + f.alt + '" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'block\';" />' +
+            '<div class="estetik-gorsel" style="display:none;">' +
+              '<div class="estetik-kalp">♥</div>' +
+              '<div class="estetik-soz">“' + f.soz + '”</div>' +
+              '<div class="estetik-not">' + f.src + ' yüklendiğinde görünür</div>' +
+            '</div>' +
+            '<div class="vip-altyazi">' + f.alt + '</div>' +
+          '</div>'
+        );
+      }).join("");
+    }
+    galeriOlustur();
+
+    function lightboxAc(idx) {
+      aktifFotoIndex = (idx + vipFotolar.length) % vipFotolar.length;
+      var item = vipFotolar[aktifFotoIndex];
+      var img = document.getElementById("lb-img");
+      img.onerror = function () {
+        img.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">' +
+          '<rect width="800" height="600" fill="#1b1129"/>' +
+          '<text x="50%" y="46%" dominant-baseline="middle" text-anchor="middle" fill="#e7c285" font-size="64">♥</text>' +
+          '<text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" fill="#faebd0" font-size="26" font-family="Georgia,serif">' + item.src + ' henüz yüklenmedi</text>' +
+          '</svg>'
+        );
+      };
+      img.src = item.src;
+      document.getElementById("lb-cap").innerText = item.alt;
+      document.getElementById("lightbox").classList.add("aktif");
+    }
+
+    function lightboxDegistir(yon) {
+      lightboxAc(aktifFotoIndex + yon);
+    }
+
+    function lightboxKapat(e) {
+      if (!e || e.target.id === "lightbox") {
+        document.getElementById("lightbox").classList.remove("aktif");
       }
     }
 
-    document.getElementById("photos").innerHTML = ITEMS.map(i => `
-      <div class="photo ${i.wide ? "wide" : ""}" onclick="openLb('${i.src}')">
-        <img src="${i.src}" alt="${i.cap}" loading="lazy" />
-        <span>${i.cap}</span>
-      </div>
-    `).join("");
-
-    function openLb(src) {
-      document.getElementById("lbImg").src = src;
-      document.getElementById("lb").classList.add("open");
+    function formatTarih(el) {
+      var val = el.value.replace(/\D/g, "");
+      if (val.length > 2 && val.length <= 4) {
+        val = val.slice(0, 2) + "." + val.slice(2);
+      } else if (val.length > 4) {
+        val = val.slice(0, 2) + "." + val.slice(2, 4) + "." + val.slice(4, 8);
+      }
+      el.value = val;
+      document.getElementById("hata-yazisi").innerText = "";
     }
 
-    function tick() {
-      const diff = Math.max(0, Date.now() - START);
-      const sec = Math.floor(diff / 1000);
-      document.getElementById("d").textContent = Math.floor(sec / 86400);
-      document.getElementById("h").textContent = Math.floor((sec % 86400) / 3600);
-      document.getElementById("m").textContent = Math.floor((sec % 3600) / 60);
-      document.getElementById("s").textContent = sec % 60;
-    }
-    tick();
-    setInterval(tick, 1000);
+    document.getElementById("hazir-butonu").onclick = function () {
+      document.getElementById("sifre-girisi").value = "14.02.2024";
+      document.getElementById("hata-yazisi").innerText = "";
+    };
 
-    function toggleAudio() {
-      const a = document.getElementById("aud");
-      const b = document.getElementById("mBtn");
-      if (!a.src) { b.textContent = "MP3 Yok"; return; }
-      if (a.paused) { a.play(); b.textContent = "❚❚ Duraklat"; }
-      else { a.pause(); b.textContent = "▶ Çal"; }
+    document.getElementById("ac-butonu").onclick = function () {
+      var girilen = document.getElementById("sifre-girisi").value.replace(/[^0-9]/g, "");
+      if (girilen === dogruTarih) {
+        document.getElementById("giris-ekrani").style.display = "none";
+        document.getElementById("ana-sayfa").style.display = "block";
+        document.getElementById("muzik-bar").style.display = "flex";
+        kalpBaslat();
+        muzigiBaslat();
+      } else {
+        document.getElementById("hata-yazisi").innerText = "Bu tarih bizim özel günümüz değil, tekrar dene ♥";
+      }
+    };
+
+    function muzigiBaslat() {
+      var m = document.getElementById("muzik-calar");
+      var btn = document.getElementById("muzik-butonu");
+      muzikCaliniyor = true;
+      btn.innerText = "❚❚";
+      try {
+        var p = m.play();
+        if (p && p.catch) {
+          p.catch(function () {});
+        }
+      } catch (e) {}
     }
+
+    function muzikDegistir() {
+      var m = document.getElementById("muzik-calar");
+      var btn = document.getElementById("muzik-butonu");
+      if (muzikCaliniyor) {
+        muzikCaliniyor = false;
+        btn.innerText = "▶";
+        try { m.pause(); } catch (e) {}
+      } else {
+        muzigiBaslat();
+      }
+    }
+
+    document.getElementById("mektup-butonu").onclick = function () {
+      var kutu = document.getElementById("mektup-icerik");
+      kutu.style.display = kutu.style.display === "block" ? "none" : "block";
+    };
+
+    function kalpBaslat() {
+      var semboller = ["♥", "✦", "♡", "✧"];
+      for (var i = 0; i < 16; i++) {
+        var k = document.createElement("div");
+        k.className = "kalp";
+        k.innerText = semboller[i % semboller.length];
+        k.style.left = (i * 6 + 2) + "%";
+        k.style.fontSize = (13 + (i % 4) * 4) + "px";
+        k.style.animationDuration = (7 + (i % 4) * 2) + "s";
+        k.style.animationDelay = (i * 0.45) + "s";
+        document.body.appendChild(k);
+      }
+    }
+
+    setInterval(function () {
+      var fark = Math.max(0, new Date().getTime() - baslangic);
+      var sn = Math.floor(fark / 1000);
+      var dk = Math.floor(sn / 60);
+      var sa = Math.floor(dk / 60);
+      var gn = Math.floor(sa / 24);
+
+      document.getElementById("y-yil").innerText = Math.floor(gn / 365);
+      document.getElementById("y-ay").innerText = Math.floor((gn % 365) / 30);
+      document.getElementById("y-gun").innerText = (gn % 365) % 30;
+      document.getElementById("y-saat").innerText = String(sa % 24).padStart(2, "0");
+      document.getElementById("y-dakika").innerText = String(dk % 60).padStart(2, "0");
+      document.getElementById("y-saniye").innerText = String(sn % 60).padStart(2, "0");
+    }, 1000);
   </script>
 </body>
 </html>
