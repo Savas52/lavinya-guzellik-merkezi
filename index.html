@@ -433,6 +433,34 @@
       color: var(--gold-light);
     }
 
+    /* Alt Alta 5 Fotoğraflık Normal Bölüm */
+    .dikey-liste {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .dikey-foto-kart {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--gold-border);
+      background: #120b1b;
+      cursor: pointer;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .dikey-foto-kart img {
+      width: 100%;
+      height: auto;
+      max-height: 460px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dikey-foto-kart .estetik-gorsel {
+      padding: 46px 18px;
+    }
+
     .hikaye-liste {
       border-left: 1px solid var(--gold-border);
       padding-left: 18px;
@@ -653,6 +681,13 @@
       <div class="vip-galeri" id="vip-galeri"></div>
     </section>
 
+    <!-- Alt Alta 5 Fotoğraflık Normal Bölüm -->
+    <section class="kart">
+      <h3 class="kart-baslik">Fotoğraflarımız</h3>
+      <p class="kart-alt">En sevdiğimiz 5 an, alt alta</p>
+      <div class="dikey-liste" id="dikey-liste"></div>
+    </section>
+
     <section class="kart">
       <h3 class="kart-baslik">Hikayemizin İzleri</h3>
       <p class="kart-alt">Unutulmaz anlarımızdan satır başları</p>
@@ -749,6 +784,24 @@
               '<div class="estetik-not">' + f.src + ' yüklendiğinde görünür</div>' +
             '</div>' +
             '<div class="vip-altyazi">' + f.alt + '</div>' +
+          '</div>'
+        );
+      }).join("");
+
+      var dikeyAlan = document.getElementById("dikey-liste");
+      dikeyAlan.innerHTML = vipFotolar.map(function (f, idx) {
+        return (
+          '<div class="dikey-foto-kart" onclick="lightboxAc(' + idx + ')">' +
+            '<img src="' + f.src + '" alt="' + f.alt + '" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'block\';" />' +
+            '<div class="estetik-gorsel" style="display:none;">' +
+              '<div class="estetik-kalp">♥</div>' +
+              '<div class="estetik-soz">“' + f.soz + '”</div>' +
+              '<div class="estetik-not">' + f.src + ' yüklendiğinde burada görünür</div>' +
+            '</div>' +
+            '<div class="foto-altyazi">' +
+              '<span>' + f.alt + '</span>' +
+              '<small>Büyüt</small>' +
+            '</div>' +
           '</div>'
         );
       }).join("");
